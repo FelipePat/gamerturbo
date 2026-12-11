@@ -1,0 +1,26 @@
+# Segredos
+.env
+*.env
+!.env.example
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Saídas pesadas / geradas (manter manifests)
+projetos/**/work/
+projetos/**/output/*.mp4
+projetos/**/output/*.wav
+projetos/**/output/*.mp3
+projetos/**/tts/
+
+# Binários grandes locais
+*.exe
+*.zip

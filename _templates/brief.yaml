@@ -1,0 +1,21 @@
+id: "AAAA-MM-DD-001"
+pilar: "post-mortem-automotivo" # post-mortem-automotivo | falha-tech-software | explica-como-funciona
+tema: ""
+caso: ""
+periodo: ""
+promessa: "" # 1 frase honesta e verificável
+publico: "entusiasta-tecnico"
+idioma: "pt-BR"
+duracao_alvo_min: 9
+formato: "faceless-longform"
+tom: "analitico, claro, sem sensacionalismo"
+status_fatos: "verificar" # verificar|verificado
+fontes:
+  - titulo: ""
+    url: ""
+    tipo: "primaria" # primaria|secundaria
+    usado_para: ""
+riscos:
+  copyright: "usar só assets licenciados/CC/proprios; sem repost cru"
+  sensivel: "" # ex.: vitimas -> tratar com respeito, sem gore
+notas: ""
