@@ -51,7 +51,30 @@ edge-tts --list-voices | Select-String "pt-BR"
 ```
 Opções comuns: `pt-BR-AntonioNeural` (masc), `pt-BR-FranciscaNeural` (fem).
 
+## Render de vídeo (draft/final simples)
+
+Quando tiver o áudio pronto e pelo menos um fundo (imagem, vídeo ou pasta de imagens), gere um MP4:
+
+```powershell
+# Draft com fundo preto + legenda queimada (16:9)
+powershell -ExecutionPolicy Bypass -File tools/render_video.ps1 -ProjectDir "projetos/2026-12-11_dieselgate-vw-software-emissoes" -BurnSubs
+
+# Com imagem de capa/fundo
+powershell -ExecutionPolicy Bypass -File tools/render_video.ps1 -ProjectDir "projetos/2026-12-11_dieselgate-vw-software-emissoes" -Background "input/assets/capa.png" -BurnSubs
+
+# Com pasta de imagens (slideshow, 6s por imagem)
+powershell -ExecutionPolicy Bypass -File tools/render_video.ps1 -ProjectDir "projetos/2026-12-11_dieselgate-vw-software-emissoes" -Background "input/assets/slides" -ImageDuration 6 -BurnSubs
+
+# Formato Shorts (9:16)
+powershell -ExecutionPolicy Bypass -File tools/render_video.ps1 -ProjectDir "projetos/2026-12-11_dieselgate-vw-software-emissoes" -Background "input/assets/capa_vertical.png" -Aspect "9:16" -BurnSubs -OutName "short_draft.mp4"
+```
+
+Saída: `projetos/<projeto>/output/draft_render.mp4` (ou `-OutName`). O comando FFmpeg fica salvo em `manifests/render_cmd.txt`.
+
+> Para edição fina (cortes, B-roll, zoom, diagramas animados), use o CapCut/DaVinci com `voz_norm.wav` + `voz.srt`; o render por script é ótimo para draft rápido.
+
 ## Observações
 - O parser do `tts_blocks.py` espera o formato do template: `## B01 ...` e linha `**NARRAÇÃO:** ...` seguida de `**VISUAL:**`.
 - Se mudar só um bloco do roteiro, gere de novo com `--force` (ou apague o mp3 do bloco para regerar só ele).
 - `voz_norm.wav` é o áudio recomendado para editar; `voz.srt` para legenda.
+- No Windows, o filtro `subtitles` do FFmpeg é sensível a caminho; o `render_video.ps1` copia o SRT para `work/captions/subs.srt` para evitar erro de escape.
